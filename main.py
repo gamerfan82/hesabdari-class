@@ -16,18 +16,33 @@ class Item_Shop:
             self.price = price
 
 class Payment:
-    def __init__(self, cash:int, credit:int, date_credit:date=0):
-        self.cash = cash
-        self.credit = credit
+    def __init__(self, total_price:int, cash:int, date_credit:date=0):
+        self.pay = []
+        self.pay.append([cash, datetime.now().replace(second=0, microsecond=0)])
+        self.total_price = total_price
         self.date_credit = date_credit
+
+    def append_pay(self, cash:int):
+        self.pay.append([cash, datetime.now().replace(second=0, microsecond=0)])
+
+    def get_total_pay(self):
+        pays = 0
+        for i in self.pay:
+            pays += i[0]
+        return pays    
+
     def get_date_credit(self):
-        if self.credit > 0:
+        if self.total_price - self.get_total_pay() > 0:
             return (datetime.today().date() - self.date_credit).days
 
 
 
 
 
-p1 = Payment(1000, 10, date(1401, 1, 22))
+p1 = Payment(1000, 400, date(1401, 1, 22))
 print(p1.date_credit.strftime("%Y/%m/%d"))
 print(p1.get_date_credit())
+p1.append_pay(500)
+print(p1.get_total_pay())
+print(p1.get_date_credit())
+print(p1.pay)

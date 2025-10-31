@@ -48,6 +48,22 @@ class contact:
         self.name = name
         self.phone_number = phone_number        
         
+class factor:
+    list_item_shop = []
+    conract_factor = None
+    payment_factor = None
+    date_create = datetime.now().date()
+    def __init__(self, conract_f:contact, payment_f:Payment):
+        self.conract_factor = conract_f
+        self.payment_factor = payment_f
+    def add_item2factor(self, item_shop:Item_Shop):
+        self.list_item_shop.append(item_shop)
+    def del_item2factor(self, item_shop:Item_Shop):
+        self.list_item_shop.remove(item_shop)
+                
+
+
+        
 
 p1 = Payment(1000, 400)
 print(datetime.now())
@@ -57,3 +73,13 @@ p1.append_pay(500)
 print(p1.get_total_pay())
 print(p1.get_date_credit())
 print(p1.pay)
+p4 = contact()
+print("\n")
+p5 = Item_Shop("zano", 1000, 12)
+p3 = factor(p4, p1)
+print(p3)
+p3.add_item2factor(p5)
+print(p3)
+print(p3.list_item_shop)
+p3.del_item2factor(p5)
+print(p3.date_create)
